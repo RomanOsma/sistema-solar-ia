@@ -1,0 +1,21 @@
+{
+  "$schema": "https://opencode.ai",
+
+  "model": "strata/qwen4-35b-a3b-compact",
+
+  "agents": {
+    "coordinator": { "model": "strata/qwen4-35b-a3b-compact" },
+    "planner": { "model": "strata/qwen4-35b-a3b-compact" },
+    "implementer": { "model": "strata/qwen4-35b-a3b-compact" },
+    "reviewer": { "model": "strata/qwen4-35b-a3b-compact" },
+    "title": { "model": "openrouter/openrouter/free" }
+  },
+
+  "mcp": {
+    "servers": {
+      "browse": {
+        "disabled": true
+      }
+    }
+  }
+}

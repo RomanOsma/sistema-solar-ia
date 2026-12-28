@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+/* Estilos base de la app (el resto de estilos van con clases
+   Tailwind en los componentes). */
+body {
+  margin: 0;
+}

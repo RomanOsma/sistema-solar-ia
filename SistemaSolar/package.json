@@ -1,0 +1,12 @@
+{
+  "name": "sistema-solar-3d",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sistema Solar 3D interactivo con Three.js",
+  "scripts": {
+    "start": "node server.js",
+    "inicio": "inicio.bat",
+    "parar": "parar.bat",
+    "ver": "ver.bat"
+  }
+}

@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Logs y estado en ejecucion de los scripts .bat
+*.log
+npm-debug.log*
+.runtime/
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Local harness configuration (not part of the contest deliverable)
+opencode.json

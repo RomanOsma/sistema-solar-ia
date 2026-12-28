@@ -1,0 +1,66 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Ejemplo mínimo para OpenCode.
+  //
+  // IMPORTANTE: los proveedores y sus claves se conectan UNA SOLA
+  // VEZ a nivel global, con "opencode auth login", y valen para
+  // TODOS tus proyectos. NO pongas claves en este archivo.
+  // Proveedores típicos para conectar: OpenRouter, Google (AI
+  // Studio). Los modelos gratuitos de OpenCode no necesitan clave.
+  //
+  // Lo único propio de cada proyecto es el MODELO POR DEFECTO:
+  // descomenta UNA sola línea (o ninguna, para usar el global).
+  // MODELO POR DEFECTO DE ESTA PLANTILLA: el gratis de OpenCode,
+  // para que cualquiera empiece sin claves ni gastar. Cámbialo
+  // descomentando otro (deja solo uno activo) o borra la linea
+  // para usar el modelo global de tu config de usuario.
+  "model": "opencode/big-pickle",
+  "default_agent": "coordinator",
+  // "model": "openrouter/anthropic/claude-sonnet-4.5",  // OpenRouter (tu clave)
+  // "model": "google/gemini-2.5-flash",                 // Google AI Studio (gratis, con límites)
+  // --- Alternativas gratis OpenRouter (descomenta UNA) ---
+  // "model": "openrouter/openrouter/free",
+  // "model": "openrouter/meta/muse-ember-1.1:free",
+  // "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+  // "model": "openrouter/nvidia/nemotron-3-ultra-550b:free",
+  // "model": "openrouter/google/gemini-2.5-flash-lite",
+  // "model": "openrouter/z-ai/glm-5.3:free",
+  // --- Alternativas de pago recomendadas para 10$ ---
+  // > $5  | meta/muse-ember-1.1       | Equilibrio, 1M ctx, $0.07/$0.35
+  // "model": "openrouter/meta/muse-ember-1.1",
+  // $2–$5 | deepseek/deepseek-r1      | Razonamiento, $0.70/$2.50
+  // "model": "openrouter/deepseek/deepseek-r1",
+  // < $2  | qwen/qwen4-35b-a3b        | Muy barato, volumen alto
+  // "model": "openrouter/qwen/qwen4-35b-a3b",
+  // < $2  | deepseek/deepseek-v4.1-flash | Muy barato, volumen alto
+  // "model": "openrouter/deepseek/deepseek-v4.1-flash",
+  // < $2  | mistral/mistral-5-nano     | Ultra barato, velocidad
+  // "model": "openrouter/mistral/mistral-5-nano",
+  // $0    | openrouter/free            | Cupo 1000/día
+  //
+  // Y en cualquier sesión cambias al instante con:  /models
+  "mcp": {
+    "google-cloud": {
+      "type": "local",
+      "command": ["cmd", "/c", "npx", "-y", "@google-cloud/gcloud-mcp@0.5.3"],
+      "enabled": true
+    },
+    "chrome-devtools": {
+      "type": "local",
+      "command": ["cmd", "/c", "npx", "-y", "chrome-devtools-mcp@1.16.0", "--no-usage-statistics"],
+      "enabled": true
+    },
+    // MCP remotos. NUNCA pongas claves reales
+    // aquí: GitHub lee su token de la variable
+    // GITHUB_PERSONAL_ACCESS_TOKEN presente en el entorno del sistema
+    // o de la sesión desde la que se lanza OpenCode (escribirlo solo
+    // en .env.local no basta si no se carga antes en ese entorno).
+    // Figma/Supabase se conectan con /mcps.
+    "context7": { "type": "remote", "url": "https://mcp.context7.com/mcp" },
+    "github": { "type": "remote", "url": "https://api.githubcopilot.com/mcp/",
+                "oauth": false,
+                "headers": { "Authorization": "Bearer {env:GITHUB_PERSONAL_ACCESS_TOKEN}" } },
+    "figma": { "type": "remote", "url": "https://mcp.figma.com/mcp" },      // OAuth con /mcps
+    "supabase": { "type": "remote", "url": "https://mcp.supabase.com/mcp" }  // OAuth con /mcps
+  }
+}
